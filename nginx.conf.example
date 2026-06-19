@@ -1,0 +1,43 @@
+# nginx location block for CNC AI (добавить в server {} блок)
+# Next.js слушает на порту 3001
+
+# location /cnc-ai/ {
+#     proxy_pass http://localhost:3001/;
+#     proxy_http_version 1.1;
+#     proxy_set_header Upgrade $http_upgrade;
+#     proxy_set_header Connection 'upgrade';
+#     proxy_set_header Host $host;
+#     proxy_set_header X-Real-IP $remote_addr;
+#     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#     proxy_cache_bypass $http_upgrade;
+# }
+
+# Если хотите /cnc-ai как префикс, добавьте в next.config.ts:
+# basePath: '/cnc-ai'
+
+# ---- ПОЛНЫЙ ПРИМЕР server блока ----
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    # Open WebUI на /
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # CNC AI на /cnc-ai/
+    location /cnc-ai/ {
+        proxy_pass http://localhost:3001/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
