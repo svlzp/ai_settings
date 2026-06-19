@@ -68,7 +68,7 @@ print(json.dumps({'chunks':t,'files_count':len(files),'brands':brands,'files':li
   const encoded = Buffer.from(py).toString('base64');
   const { stdout } = await execAsync(
     `docker exec ${CONTAINER} sh -c "echo '${encoded}' | base64 -d | python3"`,
-    { timeout: 280_000 }
+    { timeout: 600_000, maxBuffer: 1024 * 1024 * 256 }
   );
   return JSON.parse(stdout.trim()) as ChromaStats;
 }
