@@ -1,6 +1,6 @@
 import DashboardView from '@/components/DashboardView';
 import { owuiFetch, getActiveKbId, getActiveProfile } from '@/lib/owui';
-import { getLocalStructure } from '@/lib/local-kb';
+import { getLocalStructure, getLocalKbPath } from '@/lib/local-kb';
 import { PROFILES, CNC_MODEL } from '@/lib/config';
 import { getChromaStats as getChromaStatsShared } from '@/lib/chroma-stats';
 
@@ -46,6 +46,7 @@ async function getDashboardData() {
 
     return {
       localTotal: local.total,
+      localKbPath: getLocalKbPath(),
       sections,
       chromaChunks: chroma.chunks,
       chromaFiles: chroma.files,
@@ -58,6 +59,7 @@ async function getDashboardData() {
   } catch (e) {
     return {
       localTotal: 0,
+      localKbPath: getLocalKbPath(),
       sections: [],
       chromaChunks: 0,
       chromaFiles: 0,

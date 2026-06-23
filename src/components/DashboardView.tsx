@@ -15,6 +15,7 @@ interface KbSection {
 
 export interface DashboardViewProps {
   localTotal: number;
+  localKbPath: string;
   chromaChunks: number;
   chromaFiles: number;
   sections: KbSection[];
@@ -34,7 +35,7 @@ const NAV_CARDS = [
   { href: '/tests', icon: '🧪', label: 'Тесты', desc: 'Задать вопрос cnc-expert и проверить ответ', color: 'hover:border-red-600 group-hover:text-red-400' },
 ];
 
-export default function DashboardView({ localTotal, chromaChunks, chromaFiles, sections, systemPrompt, profile, owuiBase, kbId, error }: DashboardViewProps) {
+export default function DashboardView({ localTotal, localKbPath, chromaChunks, chromaFiles, sections, systemPrompt, profile, owuiBase, kbId, error }: DashboardViewProps) {
   const maxCount = sections[0]?.count ?? 1;
   const isServer = profile === 'server';
 
@@ -42,7 +43,7 @@ export default function DashboardView({ localTotal, chromaChunks, chromaFiles, s
     {
       title: 'Документов в локальной КБ',
       value: localTotal > 0 ? localTotal.toLocaleString('ru') : '—',
-      sub: localTotal > 0 ? `${sections.length} брендов · D:\\backend\\CNC-Knowledgebase` : 'LOCAL_KB_PATH не задан',
+      sub: localTotal > 0 ? `${sections.length} брендов · ${localKbPath}` : 'LOCAL_KB_PATH не задан',
       color: localTotal > 0 ? 'text-cyan-400' : 'text-gray-500',
     },
     {
